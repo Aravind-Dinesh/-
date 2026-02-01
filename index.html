@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #c2ccf7 0%, #ccb7e1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            position: relative;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        .no-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            transition: all 0.1s ease;
+        }
+        .no-btn:hover {
+            transform: scale(1.1);
+        }
+        .image-container {
+            margin-top: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .image-container.show {
+            display: block;
+        }
+        .valentine-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes moveAway {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(var(--move-x), var(--move-y));
+            }
+        }
+        .no-btn.moving {
+            animation: moveAway 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Will you be my Valentine ?</h1>
+        <div class="buttons-container">
+            <button class="yes-btn" onclick="showImage()">YES</button>
+            <button class="no-btn" id="noBtn" onmouseenter="moveNoButton()">NO</button>
+        </div>
+        <div class="image-container" id="imageContainer">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=400&fit=crop" 
+                 alt="Valentine's Day" 
+                 class="valentine-image"
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22%3E%3Crect fill=%22%23ff6b9d%22 width=%22400%22 height=%22400%22/%3E%3Ctext fill=%22%23fff%22 font-family=%22Arial%22 font-size=%2240%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E%3C%3Fxml%3F%3C/text%3E%3C/svg%3E'">
+        </div>
+    </div>
+    <script>
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const card = document.querySelector('.card');
+            const cardRect = card.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = cardRect.width - btnRect.width - 40;
+            const maxY = cardRect.height - btnRect.height - 40;
+            const randomX = Math.random() * maxX - (btnRect.left - cardRect.left);
+            const randomY = Math.random() * maxY - (btnRect.top - cardRect.top);
+            noBtn.style.setProperty('--move-x', randomX + 'px');
+            noBtn.style.setProperty('--move-y', randomY + 'px');
+            noBtn.classList.add('moving');
+            setTimeout(() => {
+                noBtn.classList.remove('moving');
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            }, 300);
+        }
+        function showImage() {
+            const imageContainer = document.getElementById('imageContainer');
+            imageContainer.classList.add('show');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            buttonsContainer.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
